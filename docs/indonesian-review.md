@@ -1,8 +1,8 @@
 # Indonesian wording to review
 
-The Indonesian text written since 2026-10-29 (63 strings: 56 new, 8 changed). The owner is a native speaker; the wording below is the agent's. Correct what sounds wrong, in the last column, and send it back: each string is one line in `src/lib/i18n/id.ts`.
+The agent wrote the Indonesian text below since 2026-10-29. It has 63 strings: 56 new and 8 changed. The owner is a native speaker. For each string that sounds wrong, write a correction in the last column. Then send the file back. Each string is one line in `src/lib/i18n/id.ts`.
 
-`{n}`, `{total}`, `{name}`, `{page}` and `{pages}` are filled in by the site: keep them.
+The site fills in `{n}`, `{total}`, `{name}`, `{page}` and `{pages}`. Keep them.
 
 ## Header and footer
 
@@ -131,7 +131,7 @@ The Indonesian text written since 2026-10-29 (63 strings: 56 new, 8 changed). Th
 
 ## Descriptions of play styles and mechanics
 
-Written for this site (not copied from StartPlaying); each sits under its name on the Play styles and Game mechanics pages.
+We wrote these for this site. We did not copy them from StartPlaying. Each description sits under its name on the Play styles and Game mechanics pages.
 
 | Key | English | Indonesian now | Your correction |
 |---|---|---|---|
@@ -178,7 +178,7 @@ Written for this site (not copied from StartPlaying); each sits under its name o
 
 ## Publish first: new and changed Indonesian (2026-11-05, ADR-48)
 
-The agent's wording; the "Indonesian now" column is what the site shows. The earlier section "Review changes and mail" (2026-11-05, drafts) was dropped with that feature, except the mail rows, which still apply.
+The agent wrote the wording. The column "Indonesian now" gives the text that the site uses. We dropped the earlier section "Review changes and mail" (2026-11-05, drafts) with that feature. The mail rows still apply.
 
 | Key | Indonesian now | Your correction |
 |---|---|---|
@@ -207,7 +207,7 @@ The agent's wording; the "Indonesian now" column is what the site shows. The ear
 
 ## What a player needs to know before asking for a seat (added 2026-11-05, ADR-49)
 
-The agent's wording; `{n}` and `{date}` are filled in by the site; `a|b` is singular|plural.
+The agent wrote the wording. The site fills in `{n}` and `{date}`. The form `a|b` means singular|plural.
 
 | Key | Indonesian now | Your correction |
 |---|---|---|
@@ -370,7 +370,7 @@ The agent's wording; `{n}` and `{date}` are filled in by the site; `a|b` is sing
 
 ## Genre descriptions (added 2026-11-07, ADR-60)
 
-The short description under each genre card. Key pattern `genre.<key>.about`.
+This is the short description under each genre card. The key pattern is `genre.<key>.about`.
 
 | Genre | Indonesian now | Your correction |
 |---|---|---|
