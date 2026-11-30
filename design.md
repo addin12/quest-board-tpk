@@ -1,106 +1,132 @@
 # Design direction
 
-The one page to read before changing how the site looks. The decisions behind it are in [DECISIONS.md](DECISIONS.md) (ADR-30; ADR-22, 28 and 29
-are earlier directions that were dropped); the mandatory rules for any screen real people use are in [CLAUDE.md](CLAUDE.md). The tokens live in
-`src/app/tokens.css` (light) and `src/app/globals.css` (dark and components).
+Read this page before you change how the site looks.
 
-Design Read: a listing board for tabletop players in Jabodetabek and the Game Masters who run for them, in a **minimal tavern** language: warm paper,
-ink, one oxblood accent, and four quiet tavern touches and one typeface. Dial: ENERGY 1 / RHYTHM 2 / MOTION 2 (raised from 1 on 2026-11-02, ADR-37).
+- [DECISIONS.md](DECISIONS.md) holds the decisions behind it. ADR-30 is the current direction. ADR-22, 28 and 29 are earlier directions that we dropped.
+- [CLAUDE.md](CLAUDE.md) holds the mandatory rules for any screen that real people use.
+- The tokens are in `src/app/tokens.css` (light) and `src/app/globals.css` (dark and components).
 
-## Who it is for
+Design Read: The site is a listing board for tabletop players in Jabodetabek and for the Game Masters who run games for them. It uses a **minimal tavern** language: warm paper, ink, one oxblood accent, four quiet tavern touches and one typeface.
 
-Players who want to find a tabletop game this week, and the Game Masters who run them. Most arrive on a phone, from a WhatsApp link or a search,
-read Indonesian or English, and have a few seconds of patience. The page's job is one thing: *attend*. Find a game, read when and where,
-message the GM. The site takes no bookings and no money, and the design must never suggest it does.
+Dial: ENERGY 1 / RHYTHM 2 / MOTION 2. We raised MOTION from 1 on 2026-11-02 (ADR-37).
+
+## Who the site is for
+
+The site is for players who want to find a tabletop game this week, and for the Game Masters who run those games. Most people arrive on a phone, from a WhatsApp link or a search. They read Indonesian or English. They have a few seconds of patience.
+
+The page has one job: *attend*. A person finds a game, reads when and where it runs, and messages the GM. The site takes no bookings and no money. The design must never suggest that it does.
 
 ## The idea: a quiet room with a few tavern details
 
-Three earlier directions were tried and dropped at the owner's request (Halftone: print poster; a tavern board with oak planks and chains; a tavern at
-night). The lesson: the more the page is dressed as a tavern, the less it reads as a place to find a game. So the page is plain (paper, ink, space, rules,
-the listings' own cover art as the only colour) and the tavern is carried by four touches and one typeface. Each touch does something; none is decoration.
+We tried three earlier directions. We dropped them at the request of the owner. They were Halftone (a print poster), a tavern board with oak planks and chains, and a tavern at night. The lesson: when the page looks more like a tavern, it works less well as a place to find a game.
+
+For this reason the page is plain. It has paper, ink, space, rules and the cover art of the listings as the only color. Four touches and one typeface carry the tavern. Each touch has a job. None is decoration.
 
 | Touch | What it is | Why it is there (R-31) |
 |---|---|---|
-| **Oak strip** (`.oak-strip`) | A 6 px band of oak across the very top and the very foot of every page | A beam over the door and a sill under it: the one place the page has a colour of its own, and it frames the page without a panel |
-| **Double rule** (`.rule-double`, `border-double`) | A thin double line under the masthead, above the footer and above the closing call | How an old broadside is ruled under its title: it separates without a heavy bar, and it is the only "ornament" |
-| **Nail** (`.tack`) | Each game card is a hairline box with a small nail at the top: a notice on a board | The product is a board of notices; one dot says so, with no shadow, tilt or texture |
-| **Rank numeral** (`.rank`) | An outlined Garamond numeral in the text zone of each "Browse by system" tile on the home page | The tiles are ordered by how many games each system has; a number says so at a glance (the idea comes from style.ai.id's "Top today"); it is faint, decorative and never over a picture |
-| **Book face** (EB Garamond) | Headings and the wordmark are set in a Garamond, a 1500s old-style serif | The voice of a tavern's menu and broadside, in the one place type can carry it without costing readability |
+| **Oak strip** (`.oak-strip`) | A band of oak, 6 px high, across the very top and the very foot of every page | It is a beam over the door and a sill under it. It is the one place where the page has a color of its own. It frames the page without a panel. |
+| **Double rule** (`.rule-double`, `border-double`) | A thin double line under the masthead, above the footer and above the closing call | An old broadside has a rule under its title in the same way. The rule separates without a heavy bar. It is the only "ornament". |
+| **Nail** (`.tack`) | Each game card is a hairline box with a small nail at the top. It looks like a notice on a board. | The product is a board of notices. One dot says this, with no shadow, tilt or texture. |
+| **Rank numeral** (`.rank`) | An outlined Garamond numeral in the text zone of each "Browse by system" tile on the home page | The tiles follow the number of games of each system. A number shows this at a glance. The idea comes from "Top today" on style.ai.id. The numeral is faint and decorative, and it never sits over a picture. |
+| **Book face** (EB Garamond) | The headings and the wordmark use Garamond, an old-style serif from the 1500s | It has the voice of the menu and broadside of a tavern. This is the one place where type can carry it without a cost to readability. |
 
 ## Visual language
 
-- **Palette (R-29).** Warm paper and ink (the two core colours) and one accent, oxblood (the red of a wax seal and a painted sign). The accent is
-  a deep oxblood on paper (7:1 or better for text and buttons) and a lifted brick on the dark stock. Oak appears only in the strip and is the nail's colour
-  family. Light is the primary stock; dark is the same room after hours. The OS preference decides unless the person picks a theme (`html[data-theme]`).
-- **Type.** EB Garamond (medium) for heads and the wordmark; Plus Jakarta Sans for everything people read (drawn in Indonesia, 2026-11-02: it replaced Chivo; ADR-36). Garamond has a small x-height, so heads are set larger, and
-  facts stay in the sans: a date, a price, a seat count or a time (R-06, readability, tabular figures). It was chosen by the owner from seven options (IM Fell English,
-  Alegreya, EB Garamond, Lora, Besley, Almendra, Young Serif); Fell was dropped for its one thin weight and old-style figures. 14 px is the smallest text;
-  running text stays near 65 characters wide. **Weights (unslop audit, 2026-11-03):** 400 for text and labels, 500 for facts, values, links and buttons, 600 only for the filled primary
-  button and the "full" tag, never 700: hierarchy comes from size and colour. Plus Jakarta Sans is loaded as a variable font so 500 and 600 are real weights. Digits are tabular everywhere (`body`).
-- **Home hero.** One centered column: the headline, the intro, the search and the "Do you run games?" prompt. The soonest game is not shown twice: it is the first card of "Starting soon" below (six cards, soonest first), and the "New to tabletop RPGs?" list skips the first row. The search field keeps its label left-aligned above it.
-- **Shape.** Photographs and wells are square or nearly (radii 2 to 4 px); tags are small rectangles, not pills (R-11); ruled lists use a 2 px bar and hairlines.
-- **Nothing is drawn.** No planks, chains, frames, shadows, dot screens or icons beside labels, and no gradients or grain on the page itself. The brand marks and genre icons stay. The one exception (R-01, with its reason): a listing **without a picture** shows its colour field with a soft light from the corner and a little grain (`.grain`), so a bare card still reads as a poster and not as an empty box.
-- **Masthead links.** No underlines: the current page sits in a tinted rounded rectangle, any other link gets a neutral one on hover, and "List your game" is the one filled accent button (the same look as the page buttons).
-- **Masthead controls.** A light/dark toggle (it names the mode it switches to: a moon and "Dark" while the page is light; icon only under 1024 px) and the language switch in capitals, EN and ID. There is no second theme control in the footer.
-- **Layout.** Home: a left-set head and the search; the next six games as a grid of cards, three across; the game systems as a grid of tiles (the publisher's book cover where one is known, else the cover of the system's soonest listing, ADR-34, with the name and how many games use it; a button beside the heading opens the page with all of them); the genres as a grid of picture tiles in the same shape, and the play styles and mechanics as rounded text cards (name and count, no picture) (each with its picture from StartPlaying's genres page, the name and the count; a button opens the page with every genre); beginner
-  games as rows beside a short text; a closing call under a double rule. Inner pages open straight on their list, listing or form under the masthead. A game
-  page is two columns from 1024 px: the cover with the facts list under it (no empty space under the picture), and beside them the title, the Game Master, the contact box (a plain tinted well), then the text blocks stacked with their headings above (About this game, Schedule, then Content warnings and Safety tools side by side, the tags, the listing date). On a phone one column in the order cover, title and contact, facts, text.
+- **Palette (R-29).** The two core colors are warm paper and ink. The one accent is oxblood, the red of a wax seal and a painted sign.
+  - On paper, the accent is a deep oxblood (contrast 7:1 or better for text and buttons). On the dark stock, it is a lifted brick.
+  - Oak appears only in the strip. The nail uses the same color family.
+  - Light is the primary stock. Dark is the same room after hours. The preference of the OS decides, unless the person picks a theme (`html[data-theme]`).
+- **Type.** EB Garamond (medium) sets the heads and the wordmark. Plus Jakarta Sans sets everything that people read. A designer in Indonesia drew it. It replaced Chivo on 2026-11-02 (ADR-36).
+  - Garamond has a small x-height, so the heads are larger. Facts stay in the sans: a date, a price, a seat count or a time (R-06, readability, tabular figures).
+  - The owner chose the typeface from seven options: IM Fell English, Alegreya, EB Garamond, Lora, Besley, Almendra and Young Serif. We dropped Fell because it has one thin weight and old-style figures.
+  - The smallest text is 14 px. Running text stays near 65 characters wide.
+  - **Weights (unslop audit, 2026-11-03):** Use 400 for text and labels. Use 500 for facts, values, links and buttons. Use 600 only for the filled primary button and the "full" tag. Never use 700. The hierarchy comes from size and color.
+  - Plus Jakarta Sans loads as a variable font, so 500 and 600 are real weights. Digits are tabular everywhere (`body`).
+- **Home hero.** One centered column holds the headline, the intro, the search and the prompt "Do you run games?". The soonest game does not show twice. It is the first card of "Starting soon" below (six cards, soonest first). The list "New to tabletop RPGs?" skips the first row. The search field keeps its label left-aligned above it.
+- **Shape.** Photographs and wells are square or nearly square (radii of 2 to 4 px). Tags are small rectangles, not pills (R-11). Ruled lists use a bar of 2 px and hairlines.
+- **Nothing is drawn.** The page itself has no planks, chains, frames, shadows, dot screens, icons beside labels, gradients or grain. The brand marks and the genre icons stay.
+  - There is one exception (R-01, with its reason). A listing **without a picture** shows its color field with a soft light from the corner and a little grain (`.grain`). A bare card then still reads as a poster and not as an empty box.
+- **Masthead links.** No underlines. The current page sits in a tinted rounded rectangle. Any other link gets a neutral one on hover. "List your game" is the one filled accent button. It has the same look as the page buttons.
+- **Masthead controls.** A light/dark toggle and the language switch in capitals, EN and ID. The toggle names the mode that it switches to. It shows a moon and "Dark" while the page is light. Under 1024 px it shows only the icon. The footer has no second theme control.
+- **Layout.**
+  - **Home:** A left-set head and the search. The next six games sit in a grid of cards, three across. The game systems sit in a grid of tiles. A tile shows the book cover of the publisher where we know one. Otherwise it shows the cover of the soonest listing of the system (ADR-34). It also shows the name and the number of games that use the system. A button beside the heading opens the page with all systems. The genres, play styles and mechanics are text cards with the name and the count and no picture (ADR-60). Beginner games sit as rows beside a short text. A closing call sits under a double rule.
+  - **Inner pages:** They open straight on their list, listing or form under the masthead.
+  - **Game page, from 1024 px:** Two columns. The first column has the cover with the facts list under it (no empty space under the picture). The second column has the title, the Game Master and the contact box (a plain tinted well). Then come the text blocks, stacked with their headings above. The blocks are About this game, Schedule, Content warnings and Safety tools side by side, the tags and the listing date.
+  - **Game page on a phone:** One column in this order: cover, title and contact, facts, text.
 
 ## The three dials
 
 | Dial | Setting | In practice |
 |---|---|---|
-| Energy | 1, calm | one accent, one big heading per screen, no loud colour except the listings' covers |
-| Rhythm | 2, consistent with a few breaks | sections share one left edge and one rule style; the genre list, the beginner split and the closing call break the pattern in composition |
-| Motion | 2, a few transitions with a reason | focus and hover states, plus the five motions in the next list; nothing loops, nothing is scroll-linked, nothing plays on load; `prefers-reduced-motion` turns all of it off (one global rule in `globals.css`) |
+| Energy | 1, calm | One accent. One big heading for each screen. No loud color except the covers of the listings. |
+| Rhythm | 2, consistent with a few breaks | Sections share one left edge and one rule style. The genre list, the beginner split and the closing call break the pattern in composition. |
+| Motion | 2, a few transitions with a reason | Focus and hover states, and the five motions in the next list. Nothing loops. Nothing links to the scroll. Nothing plays on load. `prefers-reduced-motion` turns all of it off (one global rule in `globals.css`). |
 
-The five motions (R-19: each has a UX purpose, written here):
+The five motions (R-19: each has a purpose for the user, written here):
 
-1. **The filter sheet on a phone slides up** (220 ms): it is a separate layer, and the slide shows where it came from and where it goes.
-2. **The header slides away going down and back going up** on a phone: the page needs the height, and the way back is one flick away.
-3. **The games list fades in after a change of page** (220 ms, 6 px): the whole list changed under the reader's thumb.
-4. **A folded section opens and closes smoothly** (the GM form's "More about how you run it"), where the browser supports `::details-content`.
-5. **The cover morphs from a game card to the game page** (React `<ViewTransition>`, named `cover-<slug>`, the browser's default 250 ms): the reader sees it is the same game they tapped, which is the one place a page change has no other cue.
+1. **The filter sheet on a phone slides up** (220 ms). It is a separate layer. The slide shows where it comes from and where it goes.
+2. **The header slides away on the way down and comes back on the way up**, on a phone. The page needs the height. The way back is one flick away.
+3. **The games list fades in after a change of page** (220 ms, 6 px). The whole list changed under the thumb of the reader.
+4. **A folded section opens and closes smoothly** (the GM form, "More about how you run it"). This works where the browser supports `::details-content`.
+5. **The cover morphs from a game card to the game page** (React `<ViewTransition>`, named `cover-<slug>`, the default 250 ms of the browser). The reader sees that it is the same game that they tapped. A page change has no other cue in this place.
 
 ## Rules that follow from it
 
-1. One accent. A second colour needs a reason written here.
-2. The tavern stays at these five touches (the table above). A sixth needs a reason written here first. No wood textures, parchment filters, torn edges,
-   flourishes, gold, glow, sword icons, and no illustration that is not a listing's own cover (R-22, R-23). The one exception is the d20 outline
-   beside the wordmark "Quest Board" (`src/components/dice-mark.tsx`), drawn on the owner's explicit request; it is the site's only mark.
-   The system tiles carry the publishers' book covers (ADR-34, `public/images/systems`), chosen on the owner's request and credited in `docs/art-credits.md`; they are the only pictures that are not a listing's own cover. Genres, play styles and mechanics are text cards with a short description (ADR-60).
-3. Real content over templates: no three-step explainers, stat tiles or testimonial rows. How it works has its own page.
-4. Every control is at least 44 px in both directions; labels sit above fields; focus is always visible.
-5. Both languages are first class. Indonesian copy is written, not translated word for word, and can run longer: nothing may be clipped.
-6. No em dashes in copy or emails.
+1. Use one accent. A second color needs a reason that you write here.
+2. The tavern stays at these five touches (the table above). A sixth touch needs a reason that you write here first. Do not add wood textures, parchment filters, torn edges, flourishes, gold, glow or sword icons. Do not add an illustration that is not the own cover of a listing (R-22, R-23).
+   - One exception: the d20 outline beside the wordmark "Quest Board" (`src/components/dice-mark.tsx`). We drew it at the explicit request of the owner. It is the only mark of the site.
+   - The system tiles carry the book covers of the publishers (ADR-34, `public/images/systems`). The owner asked for this. `docs/art-credits.md` gives the credits. They are the only pictures that are not the own cover of a listing.
+   - Genres, play styles and mechanics are text cards with a short description (ADR-60).
+3. Use real content, not templates. Do not add three-step explainers, stat tiles or testimonial rows. How it works has its own page.
+4. Every control is at least 44 px in both directions. Labels sit above fields. Focus is always visible.
+5. Both languages are first class. Write the Indonesian copy. Do not translate word for word. It can run longer. Nothing may be clipped.
+6. Use no em dashes in copy or emails.
 7. The first screen on a phone shows what the page is for, not a banner.
 
 ## Decisions on the record (2026-10-31)
 
-- **The theme follows the visitor's device by default**, and the header toggle then pins light or dark. Dark is not forced on everyone: the page is read mostly on phones in daylight and the light stock is the primary one. The footer has no theme control (it repeated the header toggle), so a pinned choice stays until the browser forgets it.
-- **The tavern stays at four touches and a typeface** (oak strip, double rule, a nail on each card, a rank numeral on the system tiles, Garamond). It is deliberately quiet after three heavier directions were rejected. Turning it up later means adding one touch at a time, each with a reason in the table above.
-- **Play styles and mechanics are optional and collapsed** in the GM's listing form (genres stay open): they are long and most GMs will skip them.
-
-- **The product is "Quest Board"** everywhere people read it (header, titles, emails and their signature, share text, structured data). No page names the community behind it (The Pandemonium Kollektive, TPK): the copy speaks of "Game Masters" and "the admins".
-- **The games list is paged, nine to a page.** The pager is numbered rounded rectangles (the current page filled with the accent), 48 px high; more than 7 pages show the first, the last and the neighbours of the current page with "…".
-
-- **The header stays in view** (sticky, paper-coloured) on every page, so the language, the theme and the way back are always one tap away on the long pages; on a phone it slides away while reading downwards.
-- **Home blocks vary** (R-05): systems and genres are picture grids; play styles and mechanics sit side by side as two columns of text cards (stacked on a phone). The filter fields are a bottom sheet on a phone and an inline panel from 640 px; the system field in the GM form and the system, genre, play style and mechanic filters are searchable lists (ARIA combobox, `SearchPicker`) instead of long dropdowns; the empty list offers "Clear filters" in place.
-- **On a phone the home browse blocks are one row that scrolls sideways** (the next tile peeking in, snapping to each); from 640 px up they are grids. "Starting soon" stays a grid, because the owner asked for no scrollbar there.
-- **The systems page has a search box** (`?q=`, accents ignored): 143 tiles are too many to scan. Its closing note tells a Game Master to choose "Other" for a missing system and, when `NEXT_PUBLIC_REPORT_URL` is set, links to tell the admins.
-- **Buttons that lead on carry the number**, such as "All 143 game systems"; the hero asks Game Masters in too ("Do you run games?" and the list button), as well as players.
+- **The theme follows the device of the visitor by default.** The header toggle then pins light or dark. We do not force dark on everyone. People read the page mostly on phones in daylight, and the light stock is the primary one. The footer has no theme control, because it repeated the header toggle. A pinned choice stays until the browser forgets it.
+- **The tavern stays at four touches and a typeface.** The touches are an oak strip, a double rule, a nail on each card and a rank numeral on the system tiles. The typeface is Garamond. It is quiet on purpose. The owner rejected three heavier directions. To turn it up later, add one touch at a time. Give each touch a reason in the table above.
+- **Play styles and mechanics are optional and collapsed** in the listing form of the GM. Genres stay open. The lists are long and most GMs skip them.
+- **The product is "Quest Board"** everywhere that people read it. This covers the header, the titles, the emails and their signature, the share text and the structured data. No page names the community behind it (The Pandemonium Kollektive, TPK). The copy says "Game Masters" and "the admins".
+- **The games list has pages of nine games.** The pager uses numbered rounded rectangles, 48 px high. The accent fills the current page. When there are more than 7 pages, the pager shows the first page, the last page and the neighbors of the current page with "…".
+- **The header stays in view** (sticky, paper-colored) on every page. The language, the theme and the way back are always one tap away on long pages. On a phone the header slides away while the reader moves down.
+- **Home blocks vary** (R-05). Systems and genres sit in picture grids. Play styles and mechanics sit side by side as two columns of text cards (stacked on a phone).
+  - The filter fields are a bottom sheet on a phone and an inline panel from 640 px.
+  - The system field in the GM form and the filters for system, genre, play style and mechanic are searchable lists (ARIA combobox, `SearchPicker`). They replace long dropdowns.
+  - The empty list offers "Clear filters" in place.
+- **On a phone, the home browse blocks are one row that scrolls sideways.** The next tile peeks in and each tile snaps. From 640 px they are grids. "Starting soon" stays a grid, because the owner asked for no scrollbar there.
+- **The systems page has a search box** (`?q=`, accents ignored). 143 tiles are too many to scan. Its closing note tells a Game Master to choose "Other" for a missing system. When you set `NEXT_PUBLIC_REPORT_URL`, it also links to a way to tell the admins.
+- **Buttons that lead on carry the number**, for example "All 143 game systems". The hero also asks Game Masters in ("Do you run games?" and the list button), as well as players.
 
 ## How to change it
 
-Change a token in `tokens.css` (light) or the dark blocks in `globals.css` before changing a component. Check both stocks and both languages at a 400 px
-width. Run `npm run preview` and `node scripts/audit-frontend.mjs` (see [docs/anti-slop-audit.md](docs/anti-slop-audit.md)) to re-measure the rules that can be measured.
+Change a token in `tokens.css` (light) or in the dark blocks of `globals.css` before you change a component. Check both stocks and both languages at a width of 400 px. Run `npm run preview` and `node scripts/audit-frontend.mjs` (see [docs/anti-slop-audit.md](docs/anti-slop-audit.md)). They measure again the rules that you can measure.
 
-- **Play styles and mechanics carry a short description** (25 to 35 words, our own wording, English and Indonesian) under the name on their browse pages; those cards are wider (three across on a desktop) than the plain count cards elsewhere. Each is the name, the description, then a footer under a hairline: a dot (filled when games are listed), the count, and an arrow that says the card opens the list.
-
-- **The phone view (2026-11-04).** A game in a long list (the games list, a Game Master's games) is one row on a phone: a small cover, the title, system, price, and when and where; the full card stays on the home page and from 640 px up. The game page opens with a landscape cover filling the column, then the title; its facts sit two to a row; a bar above the tab bar keeps the price, the day and WhatsApp within reach and steps aside while the contact panel is on screen (`StickyContact`). On the home page the hero is shorter and one sentence long on a phone, and Starting soon is a row that swipes sideways. The filter sheet pairs the short dropdowns and has a Clear button. Measured at 390, 360 and 320 px: no sideways scroll, no tap target under 44 px, no text under 14 px, no axe violations; the games list page went from about 9,700 to 3,000 px and the home page from 10,300 to 5,500 px.
-
-- **Learned from a marketplace app (GameConsign, 2026-11-04), phone only.** The tab bar has an icon over each label and **List your game** is the accent tab (the bar is 74 px, `--tabbar-h`). The games list has a row of quick-filter chips under the search (Online, In person, One-shot, Campaign, Beginner friendly, Free: one tap each, a second tap clears; the sheet keeps the rest). The browse pages without a search of their own (Game Master, genres, play styles, mechanics) keep one under the masthead. The home page has a **Browse** grid of four large picture tiles (game systems, genres, play styles, mechanics; the first and last are wide on a phone) instead of the two text blocks of styles and mechanics. The contact bar of a game page has a **more** button, shown when the Game Master gave Discord or Instagram, that opens a sheet with every way to reach them. Not copied: their two-column image grid for lists (it makes the games list about 7,500 px long; rows keep it near 3,000), and their artwork and type.
-
-- **The game form (2026-11-06, ADR-53).** Five steps written beside the notice they make: the board's own card, nail and all, stays next to the form on a wide screen and comes at the last step on a phone. Answers are radio buttons and tick boxes with their labels, the short ones in small hairline rectangles (the chosen one: ink border and a light tint), the long ones as tick lists in columns; no pills, no icons, the accent only on the main button. The steps are a row of numbered links like the masthead's. The last step groups the answers in four parts with one "Change" each and posts.
-- **The account page (2026-11-06, ADR-54).** One centred column, the width of the game form. Games are the main column with **Add a game** at its head; each is a row like the board's index rows (small cover, title, "system · when · places"), the status in quiet text at the row's edge, actions underneath. The profile sits beside them as the Game Masters list shows it, with how players reach the Game Master. A form takes the page's place while it is open. The profile form has the game form's frame: header with Cancel, two parts, the area as radio buttons in columns, systems as a search plus a tick list, the card beside it. Erasing the account is a plain closing section, not a box.
-- **Landing pages and the quiz (2026-11-06, ADR-56).** A landing page is the board's own thing under a plain heading: back link, one-line lead, the count, the cards, one quiet button on to the filters, then the sibling pages as a row of plain links. The quiz is the game form's answer boxes (small hairline rectangles) in one column with the matches beside them (under them on a phone): three rows as on the index, one accent button.
+- **Play styles and mechanics carry a short description.** It has 25 to 35 words, in our own wording, in English and Indonesian. It sits under the name on the browse pages. These cards are wider than the plain count cards elsewhere. Three cards sit across on a desktop. Each card has the name, the description and then a footer under a hairline. The footer has a dot (filled when the system has games), the count and an arrow. The arrow says that the card opens the list.
+- **The phone view (2026-11-04).**
+  - A game in a long list (the games list, the games of a Game Master) is one row on a phone. The row shows a small cover, the title, the system, the price, and when and where. The full card stays on the home page and from 640 px.
+  - The game page opens with a landscape cover that fills the column, then the title. The facts sit two in a row.
+  - A bar above the tab bar keeps the price, the day and WhatsApp within reach. It steps aside while the contact panel is on screen (`StickyContact`).
+  - On the home page, the hero is shorter and has one sentence on a phone. "Starting soon" is a row that swipes sideways.
+  - The filter sheet pairs the short dropdowns and has a Clear button.
+  - We measured at 390, 360 and 320 px. There is no sideways scroll, no tap target under 44 px, no text under 14 px and no axe violation. The games list page went from about 9,700 to 3,000 px. The home page went from 10,300 to 5,500 px.
+- **We learned from a marketplace app (GameConsign, 2026-11-04), phone only.**
+  - The tab bar has an icon over each label. **List your game** is the accent tab. The bar is 74 px high (`--tabbar-h`).
+  - The games list has a row of quick-filter chips under the search: Online, In person, One-shot, Campaign, Beginner friendly and Free. One tap sets a chip. A second tap clears it. The sheet keeps the other filters.
+  - The browse pages without a search of their own (Game Master, genres, play styles, mechanics) keep one under the masthead.
+  - The home page has a **Browse** grid of four large picture tiles (game systems, genres, play styles, mechanics). The first and the last are wide on a phone. It replaces the two text blocks of styles and mechanics.
+  - The contact bar of a game page has a **more** button. It shows when the Game Master gave Discord or Instagram. It opens a sheet with every way to reach the Game Master.
+  - We did not copy their two-column image grid for lists, because it makes the games list about 7,500 px long. Rows keep it near 3,000 px. We also did not copy their artwork and type.
+- **The game form (2026-11-06, ADR-53).** The form has five steps. They sit beside the notice that they make: the own card of the board, nail and all. On a wide screen the card stays next to the form. On a phone it comes at the last step.
+  - Answers are radio buttons and tick boxes with their labels. The short ones sit in small hairline rectangles (the chosen one has an ink border and a light tint). The long ones are tick lists in columns.
+  - There are no pills and no icons. The accent is only on the main button.
+  - The steps are a row of numbered links like the ones in the masthead.
+  - The last step groups the answers in four parts with one "Change" for each part, and posts the form.
+- **The account page (2026-11-06, ADR-54).** One centered column with the width of the game form.
+  - Games are the main column, with **Add a game** at its head. Each game is a row like the index rows of the board: a small cover, the title and "system · when · places". The status is quiet text at the edge of the row. The actions sit underneath.
+  - The profile sits beside the games, as the Game Masters list shows it. It shows how players reach the Game Master.
+  - A form takes the place of the page while it is open. The profile form has the frame of the game form. It has a header with Cancel and two parts. The area uses radio buttons in columns. Systems use a search plus a tick list. The card sits beside it.
+  - Deleting the account is a plain closing section, not a box.
+- **Landing pages and the quiz (2026-11-06, ADR-56).** A landing page is the own board under a plain heading. It has a back link, a one-line lead, the count and the cards. One quiet button leads on to the filters. The sibling pages follow as a row of plain links.
+  - The quiz uses the answer boxes of the game form (small hairline rectangles) in one column. The matches sit beside them (under them on a phone). There are three rows as on the index and one accent button.
