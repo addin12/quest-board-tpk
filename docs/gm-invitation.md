@@ -1,8 +1,8 @@
 # Invitation to Game Masters
 
-Messages to send to Game Masters (WhatsApp, Discord, a group), in English and Indonesian. Written for people who already run games and have never heard of
-the site. Every claim is true of the live site on 2026-11-03: free, no bookings or payments, an email sign-in link, an admin review before a listing shows,
-and the email address is never published. Change the link if the site moves to its own domain.
+This page holds messages that you send to Game Masters (WhatsApp, Discord or a group). Each message has an English version and an Indonesian version. The messages are for people who already run games and never heard of the site.
+
+Every claim was true of the live site on 2026-11-03. The site is free. It takes no bookings or payments. It uses an email sign-in link. An admin reviews a listing before it shows. The site never publishes the email address. Change the link if the site moves to its own domain.
 
 Links: <https://quest-board-tpk.pages.dev/en/list-your-game/> (English), <https://quest-board-tpk.pages.dev/id/list-your-game/> (Indonesian).
 
@@ -10,10 +10,10 @@ Links: <https://quest-board-tpk.pages.dev/en/list-your-game/> (English), <https:
 
 **English**
 
-> Hi! The Pandemonium Kollektive now has a free board where players in Jabodetabek and online can find tabletop RPG games. If you run games, you can list yours:
+> Hi! The Pandemonium Kollektive now has a free board. Players in Jabodetabek and online use it to find tabletop RPG games. If you run games, you can list yours:
 > https://quest-board-tpk.pages.dev/en/list-your-game/
-> It takes about ten minutes. You sign in with your email (no password), fill in a short profile and your game, and it is on the site straight away. Players then message you
-> directly on WhatsApp. No bookings, no payments, no fees. Questions? Just reply here.
+> It takes about ten minutes. You sign in with your email (no password). You fill in a short profile and your game. Your game is on the site straight away. Players then message you
+> directly on WhatsApp. There are no bookings, no payments and no fees. Do you have questions? Reply here.
 
 **Indonesian**
 
@@ -28,17 +28,23 @@ Links: <https://quest-board-tpk.pages.dev/en/list-your-game/> (English), <https:
 
 > **List your game on Quest Board**
 >
-> Quest Board is a free noticeboard for tabletop RPG games, run by The Pandemonium Kollektive. Players browse by game system, genre, play style and mechanic,
-> then message the Game Master directly. The site takes no bookings and no money: you agree on seats and price with your players yourself.
+> Quest Board is a free noticeboard for tabletop RPG games. The Pandemonium Kollektive runs it. Players browse by game system, genre, play style and mechanic. Then they message the Game Master directly. The site takes no bookings and no money. You agree on seats and price with your players yourself.
 >
 > What you do:
-> 1. Open https://quest-board-tpk.pages.dev/en/list-your-game/ and sign in with your email. We send you a link; there is no password.
-> 2. Fill in your profile once: display name, a short bio, your city, your WhatsApp number. Discord, Instagram and a photo are optional.
-> 3. Add your game: system, schedule, where (online or a public place such as a cafe), price per seat, how long a session runs, whether characters are provided, what players should bring, content warnings (or that there are none) and the safety tools you use, and a cover picture if you have one. The form shows hints while your listing could say more. The form goes step by step. A game you run whenever a group asks can be listed "on request", with no date; an in-person game can name several places (Jakarta Selatan, Depok…).
-> 4. It is live as soon as you save it. An admin only looks if it is reported or the wording looks like spam, and then emails you.
+> 1. Open https://quest-board-tpk.pages.dev/en/list-your-game/ and sign in with your email. We send you a link. There is no password.
+> 2. Fill in your profile one time. Give a name, a short bio, your city and your WhatsApp number. Discord, Instagram and a photo are optional.
+> 3. Add your game. The form goes step by step. Give these items:
+>    - The system and the schedule.
+>    - The place: online, or a public place such as a cafe.
+>    - The price for each seat and how long a session runs.
+>    - Whether you provide characters and what players must bring.
+>    - Content warnings (or a note that there are none) and the safety tools that you use.
+>    - A cover picture, if you have one.
 >
-> Your email address is never shown. Your WhatsApp number is not printed on the page: it is shown only to someone who taps the WhatsApp button, so players can reach you. You can change, mark full or remove a listing any time, and a
-> listing leaves the site on its own after the session date.
+>    The form shows hints while your listing can say more. You can list a game that you run when a group asks as "on request", with no date. An in-person game can name several places (Jakarta Selatan, Depok…).
+> 4. Your game is live as soon as you save it. An admin looks only if a person reports it or the wording looks like spam. The admin then emails you.
+>
+> The site never shows your email address. The page does not print your WhatsApp number. The site shows it only to a person who taps the WhatsApp button, so players can reach you. You can change a listing, mark it full or delete it at any time. A listing leaves the site on its own after the date of the session.
 
 **Indonesian**
 
@@ -58,5 +64,6 @@ Links: <https://quest-board-tpk.pages.dev/en/list-your-game/> (English), <https:
 
 ## Before you send it
 
-- Test the whole flow once yourself first (sign in, add a profile, add a game, see it on the site, tap WhatsApp, then hide it on `/en/admin/`): nobody has done it on the live site yet.
-- The Indonesian text is the agent's wording; read it as a native speaker before it goes out (see [indonesian-review.md](indonesian-review.md) for the site's own strings).
+- Test the whole flow one time yourself first. Sign in, add a profile, add a game and see it on the site. Tap WhatsApp. Then hide the game on `/en/admin/`. Nobody did this on the live site yet.
+- The agent wrote the Indonesian text. Read it as a native speaker before you send it (see [indonesian-review.md](indonesian-review.md) for the own strings of the site).
+- The Indonesian messages still say that an admin approves a game before it shows ("admin menyetujuinya"). The live site now publishes a game at once (ADR-48). The English messages already say this. Change the Indonesian text before you send it.
