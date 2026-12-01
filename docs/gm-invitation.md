@@ -19,7 +19,7 @@ Links: <https://quest-board-tpk.pages.dev/en/list-your-game/> (English), <https:
 
 > Halo! The Pandemonium Kollektive punya papan game TTRPG gratis untuk pemain di Jabodetabek dan online. Kalau kamu memandu game, kamu bisa memasang game-mu di sini:
 > https://quest-board-tpk.pages.dev/id/list-your-game/
-> Cuma sekitar sepuluh menit. Masuk pakai email (tanpa password), isi profil singkat dan game-mu, lalu admin menyetujuinya. Setelah itu pemain menghubungimu langsung
+> Cuma sekitar sepuluh menit. Masuk pakai email (tanpa password), isi profil singkat dan game-mu, lalu game-mu langsung tampil di situs. Setelah itu pemain menghubungimu langsung
 > lewat WhatsApp. Tanpa booking, tanpa pembayaran, tanpa biaya. Ada pertanyaan? Balas saja pesan ini.
 
 ## Longer, for a group or a post
@@ -57,7 +57,7 @@ Links: <https://quest-board-tpk.pages.dev/en/list-your-game/> (English), <https:
 > 1. Buka https://quest-board-tpk.pages.dev/id/list-your-game/ dan masuk dengan emailmu. Kami kirim tautan; tidak ada password.
 > 2. Isi profilmu sekali saja: nama tampilan, bio singkat, kota, nomor WhatsApp. Discord, Instagram, dan foto itu opsional.
 > 3. Tambahkan game-mu: sistem, jadwal, tempat (online atau tempat umum seperti kafe), harga per kursi, peringatan konten dan alat keselamatan, serta gambar sampul kalau ada.
-> 4. Admin memeriksanya. Setelah disetujui, game-mu tampil di situs dan kamu dapat email.
+> 4. Game-mu langsung tampil di situs setelah kamu menyimpannya. Admin hanya memeriksa kalau ada laporan atau kata-katanya mirip spam, lalu mengirim email kepadamu.
 >
 > Alamat emailmu tidak pernah ditampilkan. Nomor WhatsApp hanya ditampilkan supaya pemain bisa menghubungimu. Kamu bisa mengubah, menandai penuh, atau menghapus
 > game kapan saja, dan game hilang dari situs sendiri setelah tanggal sesinya.
@@ -66,4 +66,4 @@ Links: <https://quest-board-tpk.pages.dev/en/list-your-game/> (English), <https:
 
 - Test the whole flow one time yourself first. Sign in, add a profile, add a game and see it on the site. Tap WhatsApp. Then hide the game on `/en/admin/`. Nobody did this on the live site yet.
 - The agent wrote the Indonesian text. Read it as a native speaker before you send it (see [indonesian-review.md](indonesian-review.md) for the own strings of the site).
-- The Indonesian messages still say that an admin approves a game before it shows ("admin menyetujuinya"). The live site now publishes a game at once (ADR-48). The English messages already say this. Change the Indonesian text before you send it.
+- On 2026-12-01 the agent changed the Indonesian messages. They now say that a game shows at once (ADR-48). Before this, they said that an admin approves a game first. Check the two new Indonesian sentences with the owner before you send them. The first is "game-mu langsung tampil di situs". The second is "Admin hanya memeriksa kalau ada laporan atau kata-katanya mirip spam, lalu mengirim email kepadamu".
