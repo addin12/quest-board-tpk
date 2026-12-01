@@ -28,7 +28,7 @@ What changed since 2026-11-02, in the order that a new reader needs:
 
 **Open items, none blocks use (all wait for the owner):**
 
-- A first real Game Master, end to end, on the live site. This covers the real sign-in email, the Turnstile checkbox that the owner must click, a picture and the phone-number tap. Checks in the style of `tests` do not replace it.
+- A first real Game Master, end to end, on the live site. This covers the real sign-in email, the Turnstile checkbox that the owner must click, a picture and the phone-number tap. Checks in the style of `tests` do not replace it. Use [live-test-checklist.md](live-test-checklist.md).
 - The Indonesian wording of every string in [indonesian-review.md](indonesian-review.md).
 - The decision whether the places list goes beyond Jabodetabek.
 - The merge email to the address that has a real account.
